@@ -2,7 +2,7 @@
 
 Add the follow to your build.gradle:
 
-```
+```groovy
     repositories {
         maven { url 'https://jitpack.io' }
     }
