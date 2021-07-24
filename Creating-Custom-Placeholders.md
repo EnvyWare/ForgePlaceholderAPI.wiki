@@ -18,7 +18,7 @@ The repository allows you to add the dependency directly from jitpack. Ensure to
 
 Upon adding the dependency you will then be able to extend the ``PlaceholderManager`` interface like so:
 
-```
+```java
 public class ReforgedPlaceholders implements PlaceholderManager<EntityPlayerMP> {
 
     @Override
