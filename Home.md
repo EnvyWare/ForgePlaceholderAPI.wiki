@@ -2,7 +2,7 @@ Welcome to the ForgePlaceholderAPI wiki!
 
 ## Commands
 
-There is currently only one command to list all actively placeholder managers:
+There is currently only one command to list all active placeholder managers:
 
 ``/placeholderapi``
 ``/papi``
