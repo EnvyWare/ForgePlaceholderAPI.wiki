@@ -8,57 +8,33 @@ Add the follow to your build.gradle:
     }
 
     dependencies {
-        compileOnly 'com.github.Pixelmon-Development.ForgePlaceholderAPI:api:0.0.1'
+        compileOnly 'com.github.Pixelmon-Development.ForgePlaceholderAPI:api:2.0.0'
     }
 ```
 
-The repository allows you to add the dependency directly from jitpack. Ensure to replace the version tag (0.0.1) with the latest release from this repository. 
+The repository allows you to add the dependency directly from jitpack. Ensure to replace the version tag (2.0.0) with the latest release from this repository. 
 
 ## Custom Placeholders
 
-Upon adding the dependency you will then be able to extend the ``PlaceholderManager`` interface like so:
+Upon adding the dependency you will then be able to extend the ``AbstractPlaceholderManager`` interface like so:
 
 ```java
-public class ReforgedPlaceholders implements PlaceholderManager<EntityPlayerMP> {
+public class ForgePlaceholders extends AbstractPlaceholderManager<EntityPlayerMP> {
 
-    @Override
-    public String getIdentifier() {
-        return "reforged";
-    }
+    private static final String IDENTIFIER = "forge";
+    private static final String[] AUTHORS = new String[] { "Envyful" };
+    private static final String VERSION = "2.0.0";
+    private static final String NAME = "forge";
 
-    @Override
-    public String[] getAuthors() {
-        return new String[] { "Envyful" };
-    }
+    public ForgePlaceholders() {
+        super(IDENTIFIER, AUTHORS, VERSION, NAME);
 
-    @Override
-    public String getVersion() {
-        return "1.0.0";
-    }
-
-    @Override
-    public String getName() {
-        return getIdentifier();
-    }
-
-    @Override
-    public String onPlaceholderRequest(EntityPlayerMP player, String placeholder) {
-        PlayerPartyStorage party = Pixelmon.storageManager.getParty(player);
-
-        switch (placeholder.toLowerCase()) {
-            case "dex":
-                return String.format(
-                        "%.2f",
-                        ((party.pokedex.countCaught() + 0.000) / Pokedex.pokedexSize) * 100
-                ) + "%";
-        }
-
-        return "UNDEFINED";
+        // this.registerPlaceholder(new NameExtension());
     }
 }
 ```
 
-Once this interface is registered it will add the "%reforged_dex%" placeholder returning the logic found in the switch statement. 
+Once this interface is registered it will add the registered extension as a placeholder under this manager.
 
 ## Registering Placeholders
 
