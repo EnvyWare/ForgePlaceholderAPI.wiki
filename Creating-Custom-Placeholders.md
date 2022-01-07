@@ -51,7 +51,8 @@ public class NameExtension extends SimpleExtension<EntityPlayerMP> {
 }
 ```
 
-Once this interface is registered it will add the registered extension as a placeholder under this manager.#
+Once this interface is registered it will add the registered extension as a placeholder under this manager.
+
 For further examples of how to do this look through the examples in this repository.
 
 ## Registering Placeholders
