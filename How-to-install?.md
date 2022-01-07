@@ -7,6 +7,7 @@ When the server starts with ForgePlaceholderAPI for the first time it will creat
 <details>
   <summary>Folder images</summary>
 ![](https://i.gyazo.com/33108d025554f30aea584307e56ccb6d.png)
+
 ![](https://i.gyazo.com/345c6a043ec275d7ad18a875a9c82cac.png)
 </details>
 
